@@ -4,27 +4,10 @@ dist/
 __pycache__/
 *.pyc
 .pytest_cache/
-*.db
-.env
-frontend/public/mediapipe/
-frontend/public/models/
-
-# data, caches, logs, big binaries (track with DVC or keep local)
-ml/data/raw/
-ml/data/processed/
-ml/data/cache/
-ml/data/sft/
-ml/data/**/mediapipe_cache/
-ml/mlflow.db
-ml/mlruns/
-mlruns/
-*.zip
-*.log
-*.joblib
-ml/artifacts/*.pt
-ml/artifacts/risk_model.txt
-*.pptx
-*.pdf
 .env
 !.env.example
-ml/artifacts/*.partial
+
+# NOT pushable to GitHub: raw data is 15 GB (REHAB24-6 also non-commercial), files >100 MB are rejected
+ml/data/raw/
+ml/data/processed/
+*.zip

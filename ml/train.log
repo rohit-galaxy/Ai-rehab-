@@ -1,0 +1,4 @@
+2026/12/02 16:30:20 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /home/rnishanth@ad-galaxyweblinks.com/Desktop/Ai-Rehab/ml/.venv/lib/python3.12/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+/home/rnishanth@ad-galaxyweblinks.com/Desktop/Ai-Rehab/ml/train/pretrain.py:51: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  total += float(loss) * len(x)
