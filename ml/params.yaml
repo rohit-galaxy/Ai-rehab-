@@ -1,0 +1,55 @@
+# Single source of truth for the ML pipeline (read by dvc.yaml stages and every CLI).
+seed: 0
+
+data:
+  processed: ml/data/processed/pose_v2.parquet
+  splits: ml/data/processed/splits.json
+  split_fractions: {val: 0.15, test: 0.2}
+  synthetic:
+    enabled: true
+    subjects: 40
+    clips_per_exercise: 2
+  # Public datasets: set `enabled: true` once downloaded to `root`.
+  sources:
+    rehab24_6: {enabled: true, root: ml/data/raw/rehab24_6}
+    kimore: {enabled: true, root: ml/data/raw/kimore, prefer_rgb: false}
+    ui_prmd: {enabled: true, root: ml/data/raw/ui_prmd}
+    video_folder: {enabled: false, root: ml/data/raw/own}
+
+eval:
+  headline_dataset: ui_prmd   # real data only; synthetic is reported separately under by_dataset
+
+window:
+  length: 64      # frames (~2.1 s at 30 fps); the browser buffers the same length
+  stride: 16
+  min_fault_frames: 4  # mirrors FAULT_FRAMES debounce in engine.ts
+
+train:
+  epochs: 25
+  batch_size: 64
+  lr: 0.002
+  weight_decay: 0.0001
+  loss_weights: {exercise: 1.0, phase: 1.0, active: 0.5, score: 4.0, faults: 1.0, fault_pos_weight: 4.0}
+  device: auto
+
+pretrain:
+  epochs: 15
+  mask_ratio: 0.4
+  lr: 0.002
+
+models:
+  backbone: tcn          # tcn | gru | stgcn | transformer
+  hidden: 96
+  dropout: 0.1
+
+export:
+  onnx: ml/artifacts/pose_model.onnx
+  onnx_int8: ml/artifacts/pose_model.int8.onnx
+  web_dir: frontend/public/models
+
+risk:
+  patients: 600
+  days: 42
+  horizon_days: 7
+
+gates: ml/eval/gates.yaml

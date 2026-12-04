@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-good: #16a34a;
+  --color-bad: #dc2626;
+  --font-sans: "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-slate-200);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Large-font layout for TV browsers and casting. */
+.tv-mode {
+  font-size: 1.5rem;
+}

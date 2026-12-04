@@ -1,0 +1,89 @@
+# Reproducible ML pipeline: `dvc repro` rebuilds only stages whose deps/params changed.
+stages:
+  build_pose:
+    cmd: python -m ml.data.build
+    deps:
+      - ml/data/build.py
+      - ml/data/synthetic.py
+      - ml/data/converters
+      - ml/schema.py
+    params:
+      - ml/params.yaml:
+          - seed
+          - data
+    outs:
+      - ml/data/processed/pose_v2.parquet
+      - ml/data/processed/splits.json:
+          cache: false
+
+  baselines:
+    cmd: python -m ml.baselines.run
+    deps:
+      - ml/baselines
+      - ml/data/processed/pose_v2.parquet
+    metrics:
+      - ml/artifacts/metrics/baselines.json:
+          cache: false
+
+  pretrain:
+    cmd: python -m ml.train.pretrain
+    deps:
+      - ml/train/pretrain.py
+      - ml/models
+      - ml/data/processed/pose_v2.parquet
+    params:
+      - ml/params.yaml:
+          - pretrain
+          - models
+    outs:
+      - ml/artifacts/pretrained_encoder.pt
+
+  train_pose:
+    cmd: python -m ml.train.train_pose --init ml/artifacts/pretrained_encoder.pt
+    deps:
+      - ml/train/train_pose.py
+      - ml/models
+      - ml/artifacts/pretrained_encoder.pt
+    params:
+      - ml/params.yaml:
+          - train
+          - window
+          - models
+    outs:
+      - ml/artifacts/pose_model.pt
+    metrics:
+      - ml/artifacts/metrics/pose_model.json:
+          cache: false
+
+  export_pose:
+    cmd: python -m ml.export.onnx_export
+    deps:
+      - ml/export/onnx_export.py
+      - ml/artifacts/pose_model.pt
+    outs:
+      - ml/artifacts/pose_model.onnx
+      - ml/artifacts/pose_model.int8.onnx
+    metrics:
+      - ml/artifacts/metrics/export.json:
+          cache: false
+
+  train_risk:
+    cmd: PYTHONPATH=backend python -m ml.risk.train
+    deps:
+      - ml/risk
+      - backend/app/ai/risk.py
+    params:
+      - ml/params.yaml:
+          - risk
+    outs:
+      - ml/artifacts/risk_model.txt
+      - ml/artifacts/risk_calibration.json
+    metrics:
+      - ml/artifacts/metrics/risk.json:
+          cache: false
+
+  eval_gates:
+    cmd: python -m ml.eval.gates
+    deps:
+      - ml/eval/gates.yaml
+      - ml/artifacts/metrics

@@ -1,0 +1,48 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: rehab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: rehab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rehab"]
+      interval: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    # Not published to the host: only the backend can reach it. First run: docker compose exec ollama ollama pull qwen2.5:3b-instruct
+
+  backend:
+    build: ./backend
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: qwen2.5:3b-instruct
+      DATABASE_URL: postgresql+psycopg://rehab:${POSTGRES_PASSWORD}@db:5432/rehab
+      ENV: ${APP_ENV:-prod}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ random chars) in .env}
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  ollama:

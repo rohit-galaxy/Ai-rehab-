@@ -1,0 +1,21 @@
+# CI fails if a metric crosses its bound. Bounds are deliberately loose floors/ceilings
+# set below current results; tighten them as real-data results arrive.
+pose_model:
+  file: ml/artifacts/metrics/pose_model.json
+  # Headline metrics are UI-PRMD (real). Phase/fault/rep exist only on synthetic data.
+  # Real-data bounds are provisional: tighten them after the first full run on real data.
+  min: {exercise_macro_f1: 0.50, score_spearman: 0.0,
+        by_dataset.synthetic.phase_macro_f1: 0.70, by_dataset.synthetic.fault_macro_f1: 0.30}
+  max: {by_dataset.synthetic.rep_count_mae: 0.80, exercise_ece: 0.20}
+risk:
+  file: ml/artifacts/metrics/risk.json
+  min: {lightgbm_calibrated.auc: 0.85, logistic.auc: 0.85}
+  max: {lightgbm_calibrated.ece: 0.08, lightgbm_calibrated.brier: 0.12}
+export:
+  file: ml/artifacts/metrics/export.json
+  min: {int8_exercise_agreement: 0.97}
+  max: {fp32_max_abs_diff: 0.001, latency_1thread.int8.p95_ms: 15, size_kb.int8: 2048}
+llm:
+  file: ml/artifacts/metrics/llm.json
+  optional: true   # needs a running Ollama model; checked when present
+  min: {schema_valid_rate: 0.95, faithful_rate: 0.90}

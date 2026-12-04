@@ -1,0 +1,22 @@
+{
+  "checkpoint": "tcn-pretrained",
+  "fp32_max_abs_diff": 1.5795230865478516e-06,
+  "int8_exercise_agreement": 1.0,
+  "int8_fault_agreement": 0.996826171875,
+  "int8_phase_agreement": 0.987579345703125,
+  "int8_score_mae": 0.0073762619867920876,
+  "latency_1thread": {
+    "fp32": {
+      "p50_ms": 0.7341490004364459,
+      "p95_ms": 1.0169641498123383
+    },
+    "int8": {
+      "p50_ms": 0.6415540001398767,
+      "p95_ms": 0.9807500005081231
+    }
+  },
+  "size_kb": {
+    "fp32": 1146.3369140625,
+    "int8": 383.0048828125
+  }
+}

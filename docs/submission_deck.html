@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:960px 540px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins","Montserrat","DejaVu Sans",Arial,sans-serif;color:#1a1a2e}
+.s{position:relative;width:960px;height:540px;overflow:hidden;page-break-after:always;background-size:960px 540px}
+.w{position:absolute;left:0;top:60px;width:960px;height:462px;background:#fff}
+.t{position:absolute;left:44px;top:68px;font-size:20px;font-weight:600;color:#111}
+.st{position:absolute;right:44px;top:73px;font-size:11px;color:#0b3d91;font-weight:600}
+.b{position:absolute;left:44px;right:44px;top:106px;bottom:24px;font-size:12px;line-height:1.42}
+.g{display:grid;gap:9px}
+.c{border:1.5px solid #d6dbe8;border-radius:10px;padding:8px 11px;background:#fff}
+.c h4{margin:0 0 3px;font-size:12.5px;color:#0b3d91}
+.c p,.c ul{margin:0;padding:0}.c ul{padding-left:15px}
+.blu{background:#0b3d91;color:#fff;border:0}.blu h4{color:#fff}
+.red{background:#fdf0f0;border-color:#eab0b0}.grn{background:#eef8f1;border-color:#a6d8b7}.yel{background:#fff8e3;border-color:#e9d38f}
+.n{font-size:9.5px;color:#666}
+.bx{position:absolute;border:1.8px solid #0b3d91;border-radius:9px;background:#f2f6ff;font-size:10.5px;padding:4px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.bx b{font-size:11px}
+.bx.o{background:#fff8e3;border-color:#c99a00}.bx.gr{background:#eef8f1;border-color:#2e8b57}.bx.r{background:#fdf0f0;border-color:#c0392b}.bx.d{background:#0b3d91;color:#fff}
+.ar{position:absolute;font-size:16px;color:#0b3d91;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:10.8px}th,td{border:1px solid #d6dbe8;padding:3px 6px;text-align:left;vertical-align:top}th{background:#0b3d91;color:#fff}
+.pill{display:inline-block;background:#eaf0ff;color:#0b3d91;border-radius:12px;padding:2px 8px;margin:2px;font-size:10.5px;font-weight:600}
+.gp{background:#e8f0fe;color:#1a56c4}
+.ph{position:absolute;border:2.5px solid #333;border-radius:20px;background:#fafbff;overflow:hidden;font-size:10.5px}
+.big{font-size:22px;font-weight:700;color:#0b3d91;line-height:1.1}
+.y{color:#2e8b57;font-weight:700}.x{color:#c0392b;font-weight:700}
+.tag{display:inline-block;font-size:9px;font-weight:700;color:#fff;background:#4285f4;border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="s" style="background-image:url(bg-01.png)">
+<div style="position:absolute;left:190px;top:343px;font-size:17px;font-weight:600;color:#0b3d91">Rehabvolution</div>
+<div style="position:absolute;left:270px;top:393px;font-size:17px;font-weight:600;color:#0b3d91">Rohit Nishanth</div>
+<div style="position:absolute;left:274px;top:443px;width:650px;font-size:14px;line-height:1.35;font-weight:600;color:#0b3d91">Customer &amp; Frontline Voice Agent</div>
+<div style="position:absolute;left:274px;top:464px;width:650px;font-size:11.5px;line-height:1.35;color:#333">A Gemini Live voice physio-coach that talks to rehab patients in Hinglish / Tanglish, takes real actions, and hands off to the therapist.</div>
+</div>
+
+<!-- 2 BRIEF -->
+<div class="s" style="background-image:url(bg-02.png)"><div class="w"></div>
+<div class="t">Brief about the Idea:</div>
+<div class="b"><div class="g" style="grid-template-columns:1.15fr 1fr">
+<div class="c yel" style="grid-row:span 2"><h4>Meet Meena, 58, Madurai: 3 weeks after knee surgery</h4>
+<p>Her physio prescribed 6 exercises at home. Her phone app is in English, her hands are on the chair, and the TV is loud. She is unsure if her knee should hurt this much, so she skips the exercises and misses her review. Her therapist finds out after 10 days.</p>
+<p style="margin-top:6px"><b>With Rehabvolution</b> she just talks: <i>"Knee-la konjam valikkudhu, naalaikku appointment maathanum."</i><br>The agent counts her reps from the camera and corrects her form by voice. It checks her pain against the clinic's protocol and moves her appointment after reading it back. Because her pain is rising, it alerts her therapist with a summary.</p></div>
+<div class="c"><h4>Target user and setting</h4><p><b>Customer:</b> home-rehab patients in Tier-2/3 India (orthopaedic, post-surgery, stroke, elderly), at home or in a busy clinic, with hands busy and a noisy room.<br><b>Frontline:</b> physiotherapists and clinic front desk, who stay in control.</p></div>
+<div class="c red"><h4>Operational friction</h4><ul><li>Studies report 50-70% of patients do not follow home exercise plans</li><li>Language gap: English apps, regional-language patients</li><li>Pain and wrong form go unreported, leading to re-injury and dropout</li><li>Front desk spends hours on calls to reschedule and remind</li></ul></div>
+<div class="c blu" style="grid-column:span 2"><h4>Action execution path</h4><p>Voice (any Indian language / code-mix) &rarr; Gemini Live understands intent, sentiment and pain &rarr; grounded in the clinic protocol + patient record + live pose score &rarr; spoken read-back &rarr; real action (book, log pain, raise ticket) &rarr; voice confirmation and therapist alert</p></div>
+</div></div></div>
+
+<!-- 3 OPPORTUNITY -->
+<div class="s" style="background-image:url(bg-03.png)"><div class="w"></div>
+<div class="t">Opportunity</div>
+<div class="b"><div class="g" style="grid-template-columns:1.25fr 1fr">
+<div class="c"><h4>How different is it from existing ideas?</h4>
+<table><tr><th></th><th>Exercise apps</th><th>Text chatbots</th><th>Call centre</th><th>Rehabvolution</th></tr>
+<tr><td>Speaks Hinglish / Tanglish</td><td class="x">No</td><td>Partly</td><td>Partly</td><td class="y">Yes</td></tr>
+<tr><td>Hands-free, real-time voice</td><td class="x">No</td><td class="x">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Sees and judges movement</td><td>Basic</td><td class="x">No</td><td class="x">No</td><td class="y">Yes</td></tr>
+<tr><td>Takes real actions</td><td class="x">No</td><td>Partly</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Escalates to a human</td><td class="x">No</td><td class="x">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><td>Available 24x7 at low cost</td><td class="y">Yes</td><td class="y">Yes</td><td class="x">No</td><td class="y">Yes</td></tr></table></div>
+<div class="c"><h4>How will it solve the problem?</h4><ul><li><b>At exercise time:</b> rep-by-rep voice correction from pose faults, e.g. <i>"ghutna andar mat lao"</i></li><li><b>When in doubt:</b> answers from the clinic's own protocols, with the source shown</li><li><b>When something must change:</b> books, reschedules, logs pain, raises tickets</li><li><b>When it is risky:</b> hands off to the therapist with a summary, before dropout or injury</li></ul></div>
+<div class="c blu" style="grid-column:span 2"><h4>USP</h4><p><b>A voice agent that can also see.</b> Gemini Live native audio is combined with our own on-device pose-quality models. The agent hears the patient's language, sees their movement, acts on the clinic's systems and keeps the therapist in control. Pose inference runs on the phone, so the camera video never leaves the device and adds no cloud cost.</p></div>
+</div></div></div>
+
+<!-- 4 FEATURES -->
+<div class="s" style="background-image:url(bg-04.png)"><div class="w"></div>
+<div class="t">List of features offered by the solution</div>
+<div class="st">Each feature maps to a Key Capability in the brief</div>
+<div class="b"><div class="g" style="grid-template-columns:repeat(4,1fr)">
+<div class="c"><h4>Real-time voice</h4><p>Native audio-to-audio. Natural turn-taking; the patient can cut in mid-sentence: <i>"ruko, dard ho raha hai"</i>.</p></div>
+<div class="c"><h4>Vernacular and code-mix</h4><p>Hindi, Tamil, Telugu, Kannada, English and mixes. Handles local names and words; replies in the patient's language.</p></div>
+<div class="c"><h4>Real-time understanding</h4><p>Detects intent, pain level and frustration as the patient speaks, and adapts its tone and next step.</p></div>
+<div class="c"><h4>Context-aware answers</h4><p>Grounded in clinic protocols and the patient's record. English sources, answered in Tamil or Hindi, with the source shown.</p></div>
+<div class="c"><h4>Action execution</h4><p>Book or reschedule a session, log pain and reps, raise a ticket, check the plan. Spoken read-back before every write, and undo.</p></div>
+<div class="c"><h4>Pose-aware coaching</h4><p>The phone camera counts reps, detects form faults and scores quality on-device. The agent speaks the feedback.</p></div>
+<div class="c red"><h4>Human oversight and hand-off</h4><p>Red-flag pain, medical questions or low confidence go to the therapist with a summary and transcript.</p></div>
+<div class="c"><h4>Acoustic resilience</h4><p>Noise suppression and confidence checks (<i>"ek baar phir boliye?"</i>). It never guesses on a write action.</p></div>
+<div class="c grn" style="grid-column:span 2"><h4>Frontline staff view</h4><p>Live action log, handoff queue, per-turn latency, suggested next steps for the therapist, and auto session reports.</p></div>
+<div class="c grn" style="grid-column:span 2"><h4>Channel ready</h4><p>Mobile PWA (low-end Android), in-clinic tablet; telephony / WhatsApp voice next. <b>Bonus:</b> patient feedback turned into clinic insights.</p></div>
+</div></div></div>
+
+<!-- 5 PROCESS FLOW -->
+<div class="s" style="background-image:url(bg-05.png)"><div class="w"></div>
+<div class="t">Process flow diagram</div>
+<div class="st">Spoken intent &rarr; knowledge &rarr; action &rarr; confirmation</div>
+<div class="b">
+<div class="bx d" style="left:0;top:6px;width:122px;height:74px"><b>1. Patient speaks</b>Tanglish, noisy room, may interrupt</div><div class="ar" style="left:125px;top:32px">&rarr;</div>
+<div class="bx" style="left:144px;top:6px;width:132px;height:74px"><b>2. Gemini Live</b>intent, entities, pain, sentiment</div><div class="ar" style="left:279px;top:32px">&rarr;</div>
+<div class="bx gr" style="left:298px;top:6px;width:132px;height:74px"><b>3. Context</b>pose score (on-device) + patient record</div><div class="ar" style="left:433px;top:32px">&rarr;</div>
+<div class="bx" style="left:452px;top:6px;width:132px;height:74px"><b>4. Retrieve</b>clinic protocols via RAG, cross-language</div><div class="ar" style="left:587px;top:32px">&rarr;</div>
+<div class="bx o" style="left:606px;top:6px;width:132px;height:74px"><b>5. Decide</b>safe? confident? in policy?</div><div class="ar" style="left:741px;top:32px">&rarr;</div>
+<div class="bx r" style="left:762px;top:6px;width:110px;height:74px"><b>Exception</b>therapist handoff with summary</div>
+<div class="ar" style="left:664px;top:84px">&darr;</div>
+<div class="bx o" style="left:606px;top:110px;width:266px;height:62px"><b>6. Spoken read-back</b>"Naalaikku 6 PM-ku maathattuma?" "Illa, 7 PM" (correction accepted)</div>
+<div class="ar" style="left:578px;top:130px">&larr;</div>
+<div class="bx" style="left:398px;top:110px;width:176px;height:62px"><b>7. Tool call</b>reschedule_session / log_pain / raise_ticket</div>
+<div class="ar" style="left:370px;top:130px">&larr;</div>
+<div class="bx" style="left:190px;top:110px;width:176px;height:62px"><b>8. Write + audit</b>DB update, audit log, undo window</div>
+<div class="ar" style="left:162px;top:130px">&larr;</div>
+<div class="bx d" style="left:0;top:110px;width:158px;height:62px"><b>9. Voice confirmation</b>+ latency + action log shown</div>
+<div class="c" style="position:absolute;left:0;top:186px;width:872px"><h4>Exception handling</h4>
+<table><tr><th>Situation</th><th>What the agent does</th></tr>
+<tr><td>Unclear speech / heavy noise</td><td>Asks again in the same language; shows the options on screen; never writes on low confidence</td></tr>
+<tr><td>Duplicate or conflicting booking</td><td>Tells the patient and offers the nearest free slots</td></tr>
+<tr><td>Pain &ge; 7, sudden swelling, chest pain</td><td>Stops the exercise, gives safety guidance from the protocol, escalates to the therapist immediately</td></tr>
+<tr><td>Out-of-policy (plan change, medicine)</td><td>Never decides; creates an approval request for the therapist</td></tr></table></div>
+</div></div>
+
+<!-- 6 WIREFRAMES -->
+<div class="s" style="background-image:url(bg-06.png)"><div class="w"></div>
+<div class="t">Wireframes / Mock diagrams of the proposed solution</div>
+<div class="b">
+<div class="ph" style="left:0;top:0;width:200px;height:400px"><div style="background:#0b3d91;color:#fff;padding:6px;text-align:center;font-weight:600">Patient: exercise mode</div>
+<div style="margin:8px;height:100px;border:1.5px dashed #888;border-radius:8px;text-align:center;padding-top:30px;color:#555">Camera + pose skeleton<br><b>Reps 6/10 &middot; Form 82</b></div>
+<div style="margin:6px 8px;padding:6px;background:#eaf0ff;border-radius:8px">Agent: "Ghutna thoda bahar rakho... bahut accha!"</div>
+<div style="margin:6px 8px;padding:6px;background:#f1f1f1;border-radius:8px">You: "Ruko, kal ka session shift karo" <i>(interrupt)</i></div>
+<div style="margin:6px 8px;padding:6px;background:#fff8e3;border-radius:8px">"Kal 6 PM pe shift karun?" [Haan] [Nahi]</div>
+<div style="text-align:center;margin-top:4px"><span class="pill">Latency 0.7 s</span><span class="pill">Hinglish</span></div></div>
+
+<div class="ph" style="left:220px;top:0;width:200px;height:400px"><div style="background:#0b3d91;color:#fff;padding:6px;text-align:center;font-weight:600">Patient: Tanglish + noise</div>
+<div style="margin:8px;padding:6px;background:#f1f1f1;border-radius:8px">You: "Innaikku knee romba valikkudhu, swelling irukku"</div>
+<div style="margin:8px;padding:6px;background:#eaf0ff;border-radius:8px">Agent: "Exercise-a ippo niruthunga. Valli 1-10-la evvalavu?"</div>
+<div style="margin:8px;padding:6px;background:#f1f1f1;border-radius:8px">You: "Eight"</div>
+<div style="margin:8px;padding:6px;background:#fdf0f0;border-radius:8px">Pain 8 &rarr; Dr. Meera has been alerted. She will call you.</div>
+<div style="margin:8px;padding:5px;background:#eef8f1;border-radius:8px;font-size:9.5px">Source: Clinic Knee Protocol, Red flags &sect;2</div>
+<div style="text-align:center"><span class="pill">Noise: high</span><span class="pill">0.9 s</span></div></div>
+
+<div class="ph" style="left:440px;top:0;width:432px;height:400px;border-radius:12px"><div style="background:#0b3d91;color:#fff;padding:6px;font-weight:600">Therapist / front-desk dashboard</div>
+<div style="padding:8px"><div style="display:flex;gap:6px"><div class="c" style="flex:1;text-align:center;padding:5px"><b style="font-size:17px">142</b><br>Actions today</div><div class="c" style="flex:1;text-align:center;padding:5px"><b style="font-size:17px">91%</b><br>Auto-resolved</div><div class="c" style="flex:1;text-align:center;padding:5px"><b style="font-size:17px">3</b><br>Need you</div><div class="c" style="flex:1;text-align:center;padding:5px"><b style="font-size:17px">0.8 s</b><br>Avg latency</div></div>
+<table style="margin-top:7px"><tr><th>Time</th><th>Patient</th><th>Lang</th><th>Agent action</th><th>Status</th></tr>
+<tr><td>10:02</td><td>Asha</td><td>Hinglish</td><td>Rescheduled to 7 PM</td><td>Done</td></tr>
+<tr><td>10:05</td><td>Ravi</td><td>Telugu</td><td>Logged pain 3, 30 reps</td><td>Done</td></tr>
+<tr><td>10:11</td><td>Meena</td><td>Tanglish</td><td>Pain 8, escalated</td><td style="color:#c0392b"><b>Needs you</b></td></tr>
+<tr><td>10:15</td><td>Sita</td><td>Hindi</td><td>Raised ticket: app login</td><td>Done</td></tr></table>
+<div class="c red" style="margin-top:7px"><b>Handoff: Meena</b>, knee, pain 8/10, rising for 3 days, swelling reported. Transcript and form scores attached.<br><b>Suggested:</b> call today, pause squats. [Call] [Approve] [Edit plan]</div></div></div>
+</div></div>
+
+<!-- 7 ARCHITECTURE -->
+<div class="s" style="background-image:url(bg-07.png)"><div class="w"></div>
+<div class="t">Architecture diagram of the proposed solution</div>
+<div class="b">
+<div class="bx d" style="left:0;top:0;width:180px;height:118px"><b>Patient app (PWA)</b>Mic + camera<br>MediaPipe Pose + ONNX models <i>on-device</i><br>noise suppression, VAD</div>
+<div class="ar" style="left:184px;top:44px">&harr;</div>
+<div class="bx" style="left:206px;top:0;width:210px;height:118px"><b>Gemini Live API</b>gemini-3.8-live, native audio<br>barge-in, multilingual<br>function calling<br><span class="n">on Gemini Enterprise Agent Platform</span></div>
+<div class="ar" style="left:420px;top:44px">&harr;</div>
+<div class="bx gr" style="left:442px;top:0;width:240px;height:118px"><b>Rehab Agent (ADK)</b>on Agent Runtime / Cloud Run<br>tool router, guardrails<br>read-back + undo state machine<br>Sessions + Memory Bank</div>
+<div class="ar" style="left:686px;top:44px">&rarr;</div>
+<div class="bx o" style="left:708px;top:0;width:164px;height:118px"><b>Human in the loop</b>therapist dashboard<br>handoff queue, approvals<br>Pub/Sub alerts</div>
+<div class="ar" style="left:552px;top:122px">&darr;</div>
+<div class="bx" style="left:0;top:148px;width:205px;height:86px"><b>Clinic knowledge</b>RAG Engine: protocols, FAQs, past tickets<br>cross-language retrieval</div>
+<div class="bx" style="left:222px;top:148px;width:205px;height:86px"><b>Clinic systems (tools)</b>FastAPI: booking, pain log, tickets, plans (mocked CRM/EMR)</div>
+<div class="bx" style="left:444px;top:148px;width:205px;height:86px"><b>Data</b>Cloud SQL (patients, sessions, bookings) + audit log</div>
+<div class="bx" style="left:666px;top:148px;width:206px;height:86px"><b>Insights</b>BigQuery + Looker Studio: latency, resolution, adherence</div>
+<div class="c" style="position:absolute;left:0;top:250px;width:872px"><div class="g" style="grid-template-columns:1fr 1fr 1fr;gap:12px">
+<div><h4 style="margin:0;color:#0b3d91">Security and privacy</h4>IAM + JWT roles, TLS, Secret Manager, audit trail. Data stays in the India region (asia-south1).</div>
+<div><h4 style="margin:0;color:#0b3d91">DPDP Act 2023 ready</h4>Explicit consent, minimal PII, camera video never leaves the phone, delete on request.</div>
+<div><h4 style="margin:0;color:#0b3d91">Clinical safety</h4>No diagnosis or medicine advice. Plan changes need therapist approval.</div></div></div>
+</div></div>
+
+<!-- 8 TECHNOLOGIES -->
+<div class="s" style="background-image:url(bg-08.png)"><div class="w"></div>
+<div class="t">Technologies to be used in the solution:</div>
+<div class="b"><div class="g" style="grid-template-columns:1fr 1fr">
+<div class="c" style="grid-column:span 2"><h4>Google AI and Cloud (core)</h4><span class="pill gp">Gemini Live API (gemini-3.8-live, native audio)</span><span class="pill gp">Gemini Enterprise Agent Platform</span><span class="pill gp">Agent Development Kit (ADK)</span><span class="pill gp">Agent Runtime</span><span class="pill gp">RAG Engine</span><span class="pill gp">Sessions + Memory Bank</span><span class="pill gp">Gemini Flash (summaries, reports)</span><span class="pill gp">Cloud Run</span><span class="pill gp">Cloud SQL</span><span class="pill gp">Pub/Sub</span><span class="pill gp">BigQuery + Looker Studio</span><span class="pill gp">Secret Manager</span><span class="pill gp">Cloud Logging</span></div>
+<div class="c"><h4>On-device intelligence</h4><span class="pill">MediaPipe Pose</span><span class="pill">ONNX Runtime Web (WASM)</span><span class="pill">Web Audio API + VAD</span><span class="pill">Noise suppression</span></div>
+<div class="c"><h4>Our ML models</h4><span class="pill">PyTorch</span><span class="pill">TCN / GRU / ST-GCN / Transformer</span><span class="pill">LightGBM baseline</span><span class="pill">MLflow</span><span class="pill">Evaluation gates</span></div>
+<div class="c"><h4>Backend and tools</h4><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">SQLAlchemy + Alembic</span><span class="pill">WebSockets</span><span class="pill">JWT auth</span></div>
+<div class="c"><h4>Frontend and channels</h4><span class="pill">React + TypeScript</span><span class="pill">PWA (low-end Android)</span><span class="pill">Clinic tablet</span><span class="pill">Telephony / WhatsApp voice (next)</span></div>
+<div class="c grn" style="grid-column:span 2"><h4>Quality and DevOps</h4><span class="pill">Docker</span><span class="pill">pytest</span><span class="pill">RAG evaluation harness</span><span class="pill">Multilingual voice test set (Hindi, Tamil, code-mix, noise)</span><span class="pill">Per-turn latency tracing</span></div>
+</div></div></div>
+
+<!-- 9 GEMINI ENTERPRISE -->
+<div class="s" style="background-image:url(bg-09.png)"><div class="w"></div>
+<div class="t" style="font-size:17px">How does your solution use Gemini Enterprise, and how is the agent designed to work?</div>
+<div class="b" style="top:104px"><div class="g" style="grid-template-columns:1fr 1fr">
+<div class="c"><h4>Gemini at the core, not just transcription</h4><ul><li><b>Gemini Live API</b> (native audio-to-audio): hears and speaks Indian languages and code-mix directly, with no separate speech-to-text or text-to-speech step</li><li>Built-in voice activity detection and barge-in for interruptions and spoken corrections</li><li><b>Function calling</b> turns intent into actions: <i>get_plan, search_protocol, reschedule_session, log_pain, raise_ticket, escalate_to_therapist</i></li><li><b>Gemini Flash</b> writes therapist summaries and weekly reports</li></ul></div>
+<div class="c"><h4>Built on Gemini Enterprise Agent Platform</h4><ul><li><b>ADK</b> defines the agent, tools and guardrails; deployed on <b>Agent Runtime</b></li><li><b>RAG Engine</b> grounds answers in clinic protocols, FAQs and past tickets</li><li><b>Sessions + Memory Bank</b> remember each patient's plan, pain history and preferred language</li><li>Enterprise controls: IAM, VPC-SC, audit logs, India region</li></ul></div>
+<div class="c blu" style="grid-column:span 2"><h4>Agent loop</h4><p><b>Listen</b> (audio + pose events + record) &rarr; <b>Understand</b> (intent, entities, pain, sentiment) &rarr; <b>Ground</b> (protocols and patient data, only from tools) &rarr; <b>Decide</b> (answer, act or escalate) &rarr; <b>Confirm</b> (spoken read-back, correction allowed) &rarr; <b>Act</b> (API call + audit) &rarr; <b>Close</b> (voice confirmation, therapist notified)</p></div>
+<div class="c grn"><h4>Trust</h4><ul><li>Answers about the patient come only from tool results, never from model memory</li><li>Sources are shown on screen for every protocol answer</li></ul></div>
+<div class="c red"><h4>Human control</h4><ul><li>Guardrails catch red-flag pain and medical questions</li><li>Plan changes and out-of-policy requests need therapist approval</li></ul></div>
+</div></div></div>
+
+<!-- 10 COST -->
+<div class="s" style="background-image:url(bg-10.png)"><div class="w"></div>
+<div class="t">Estimated implementation cost (optional):</div>
+<div class="b"><div class="g" style="grid-template-columns:1fr 1fr 1fr">
+<div class="c" style="text-align:center"><div class="big">~Rs 1.6</div>cost per resolved voice request<br><span class="n">(reschedule, pain log, question)</span></div>
+<div class="c" style="text-align:center"><div class="big">~95% lower</div>than a front-desk phone call<br><span class="n">(about Rs 30 per handled call)</span></div>
+<div class="c" style="text-align:center"><div class="big">Rs 0</div>cloud cost for pose analysis<br><span class="n">(runs on the patient's phone)</span></div>
+<div class="c" style="grid-column:span 2"><h4>Unit economics from published Gemini Live API rates</h4>
+<table><tr><th>Item</th><th>Usage</th><th>Cost</th></tr>
+<tr><td>Short request (e.g. reschedule)</td><td>~1 min patient audio + ~0.5 min agent audio</td><td>~$0.018 (Rs 1.6)</td></tr>
+<tr><td>Coached exercise session (15 min)</td><td>agent speaks only on events; mic gated by on-device VAD (~4 min in, ~3 min out)</td><td>~$0.096 (Rs 8.5)</td></tr>
+<tr><td>Per patient per month</td><td>12 sessions + 8 requests + hosting</td><td><b>~Rs 130</b></td></tr></table>
+<p class="n" style="margin-top:3px">Rates: audio input $0.005/min, output $0.018/min (Gemini Live API pricing, Dec 2026). USD 1 = Rs 88. Includes a 30% buffer for context and tools.</p></div>
+<div class="c"><h4>Build cost</h4><ul><li><b>Prototype:</b> built on our existing stack; runs on the free tier and credits</li><li><b>Pilot</b> (1 clinic, 200 patients): ~Rs 25k per month in cloud costs</li><li>Serverless: costs scale with use, nothing when idle</li></ul></div>
+<div class="c grn" style="grid-column:span 3"><h4>Business model and ROI</h4><p>SaaS for clinics and hospitals at <b>Rs 299 per patient per month</b> (~55% gross margin), or bundled into an insurer's post-surgery rehab cover. For the clinic, routine calls are automated, each therapist follows up with more home patients, and fewer patients drop out, so more of them complete their paid treatment plan.</p></div>
+</div></div></div>
+
+<!-- 11 REQUIREMENT COVERAGE -->
+<div class="s" style="background-image:url(bg-11.png)"><div class="w"></div>
+<div class="t">Demo plan: how we meet every hackathon requirement</div>
+<div class="b"><div class="g" style="grid-template-columns:1.45fr 1fr">
+<div class="c"><h4>Required in the demo &rarr; what we will show</h4>
+<table><tr><th>Requirement</th><th>Our demo moment</th></tr>
+<tr><td>Live voice, natural turn-taking, interruption</td><td>Patient cuts in mid-coaching: "ruko, kal ka session shift karo"</td></tr>
+<tr><td>Indian language / code-switch with noise</td><td>Hinglish and Tanglish turns with TV and traffic noise playing</td></tr>
+<tr><td>Grounded in organisational knowledge</td><td>Pain question answered from the clinic Knee Protocol, source on screen</td></tr>
+<tr><td>Real backend action</td><td>Session rescheduled in the booking DB after read-back and a spoken correction</td></tr>
+<tr><td>Human oversight and hand-off</td><td>Pain 8/10 creates a therapist alert with a summary; the therapist approves in the dashboard</td></tr>
+<tr><td>Visible response latency</td><td>Per-turn latency badge + action log on screen</td></tr></table></div>
+<div class="c"><h4>How we measure success</h4>
+<table><tr><th>Metric</th><th>Target</th></tr>
+<tr><td>Voice response latency</td><td>&lt; 1 s</td></tr>
+<tr><td>Task completion rate</td><td>&gt; 85%</td></tr>
+<tr><td>First-contact resolution</td><td>&gt; 75%</td></tr>
+<tr><td>Grounded answers (with source)</td><td>&gt; 95%</td></tr>
+<tr><td>Wrong writes</td><td>0 (read-back gate)</td></tr>
+<tr><td>Languages at launch</td><td>5 + code-mix</td></tr>
+<tr><td>Home-exercise adherence</td><td>+20 points</td></tr></table>
+<p class="n" style="margin-top:3px">Measured on a scripted multilingual test set with recorded noise, and logged per turn in BigQuery.</p></div>
+</div></div></div>
+
+<!-- 12 FEASIBILITY + ROADMAP -->
+<div class="s" style="background-image:url(bg-11.png)"><div class="w"></div>
+<div class="t">Why we can deliver: built so far and roadmap</div>
+<div class="b"><div class="g" style="grid-template-columns:1fr 1fr">
+<div class="c grn" style="grid-row:span 2"><h4>Already built (working code)</h4><ul>
+<li>Pose-quality models: 4 deep architectures + baselines, trained and evaluated with automatic quality gates</li>
+<li>On-device pose pipeline in the browser (MediaPipe + ONNX Runtime)</li>
+<li>Coach agent with tool calling and guardrails</li>
+<li>Hybrid RAG (keyword + semantic, reranked) with an evaluation harness</li>
+<li>Adherence, pain-trend and dropout-risk scoring</li>
+<li>Auto session reports, patient and therapist APIs, auth, Docker</li></ul>
+<p style="margin-top:6px"><b>Hackathon build:</b> connect Gemini Live audio streaming and the action tools to this foundation.</p></div>
+<div class="c"><h4>Roadmap</h4><table><tr><th>Phase</th><th>Scope</th></tr>
+<tr><td>Now</td><td>Gemini Live voice agent, 3 actions, handoff, latency panel</td></tr>
+<tr><td>Pilot</td><td>1 partner clinic, 200 patients, Hindi + Tamil</td></tr>
+<tr><td>Scale</td><td>Multi-clinic, telephony/WhatsApp, insurers, 10 languages</td></tr></table></div>
+<div class="c yel"><h4>Bonus: patient voice into insight</h4><p>Spoken feedback (<i>"ye exercise bahut mushkil hai"</i>) is classified and summarised into themes for therapists, updates the clinic FAQ, and becomes shareable progress cards in the patient's language.</p></div>
+<div class="c blu" style="grid-column:span 2;text-align:center;font-size:14.5px;padding:12px"><b>Rehabvolution</b>: every patient gets their therapist's voice, in their own language, at the moment they need it.</div>
+</div></div></div>
+
+</body></html>

@@ -1,0 +1,4 @@
+# Only needed to convert RGB-video datasets (REHAB24-6, KIMORE RGB, your own recordings).
+mediapipe>=0.10.14
+opencv-python-headless>=4.9
+openpyxl>=3.1

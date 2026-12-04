@@ -1,0 +1,734 @@
+{
+  "gru": {
+    "active_f1": 0.9661785923294879,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9996863709353674,
+        "fault_macro_f1": 0.5173743555591401,
+        "n": 128,
+        "rep_count_mae": 0.125,
+        "score_mae": 0.05810396047309041
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.49948489704810506,
+        "n": 60,
+        "rep_count_mae": 0.13333333333333333,
+        "score_mae": 0.05995854636033376
+      },
+      "side:right": {
+        "exercise_acc": 0.9994096394077504,
+        "fault_macro_f1": 0.5249051131916971,
+        "n": 68,
+        "rep_count_mae": 0.11764705882352941,
+        "score_mae": 0.056467561160816866
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.45387412193750787,
+        "n": 32,
+        "rep_count_mae": 0.03125,
+        "score_mae": 0.06764944456517696
+      },
+      "view:side": {
+        "exercise_acc": 0.9995818279138232,
+        "fault_macro_f1": 0.5353266933630177,
+        "n": 96,
+        "rep_count_mae": 0.15625,
+        "score_mae": 0.05492213244239489
+      }
+    },
+    "exercise_acc": 0.9997057525378844,
+    "exercise_ece": 0.0002856668311216313,
+    "exercise_macro_f1": 0.9997039314559886,
+    "fault_f1": {
+      "arm_not_raised": 0.6740963855421687,
+      "elbow_bent": 0.4212211784799317,
+      "feet_too_far": 0.1232876712328767,
+      "heel_lifted": 0.7992320351069665,
+      "incomplete_rom": 0.4179026461940542,
+      "knee_bent": 0.4311297274327688,
+      "too_deep": 0.755984880302394,
+      "trunk_lean": 0.5161403201819613
+    },
+    "fault_macro_f1": 0.5173743555591401,
+    "n_clips": 128,
+    "n_params": 150184,
+    "phase_macro_f1": 0.8827389829397523,
+    "rep_count_exact": 0.8984375,
+    "rep_count_mae": 0.125,
+    "score_mae": 0.05810396047309041,
+    "score_spearman": 0.5364603022860982,
+    "temperature": 0.5
+  },
+  "gru + pretrain": {
+    "active_f1": 0.9724998268977774,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.4679662302477706,
+        "n": 128,
+        "rep_count_mae": 0.1015625,
+        "score_mae": 0.05641183257102966
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.4430516619756413,
+        "n": 60,
+        "rep_count_mae": 0.1,
+        "score_mae": 0.05676642954349518
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.47840595049647633,
+        "n": 68,
+        "rep_count_mae": 0.10294117647058823,
+        "score_mae": 0.056098952889442444
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.28672469639634357,
+        "n": 32,
+        "rep_count_mae": 0.0625,
+        "score_mae": 0.06724007986485958
+      },
+      "view:side": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.5016777666544269,
+        "n": 96,
+        "rep_count_mae": 0.11458333333333333,
+        "score_mae": 0.05280241680641969
+      }
+    },
+    "exercise_acc": 1.0,
+    "exercise_ece": 9.458837078409334e-05,
+    "exercise_macro_f1": 1.0,
+    "fault_f1": {
+      "arm_not_raised": 0.646727351538795,
+      "elbow_bent": 0.2903747640873551,
+      "feet_too_far": 0.18765849535080303,
+      "heel_lifted": 0.7618332081141999,
+      "incomplete_rom": 0.4292929292929293,
+      "knee_bent": 0.5157755526166635,
+      "too_deep": 0.5586764140053867,
+      "trunk_lean": 0.35339112697603264
+    },
+    "fault_macro_f1": 0.4679662302477706,
+    "n_clips": 128,
+    "n_params": 150184,
+    "phase_macro_f1": 0.8955312603197603,
+    "rep_count_exact": 0.921875,
+    "rep_count_mae": 0.1015625,
+    "score_mae": 0.05641183257102966,
+    "score_spearman": 0.5982900132515238,
+    "temperature": 0.5
+  },
+  "lightgbm (baseline)": {
+    "active_f1": 0.9784688167080137,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9998867753623188,
+        "fault_macro_f1": 0.744571877004042,
+        "n": 128,
+        "rep_count_mae": 0.1171875,
+        "score_mae": 0.03229928226318836
+      },
+      "side:left": {
+        "exercise_acc": 0.9997584541062802,
+        "fault_macro_f1": 0.7532174089518617,
+        "n": 60,
+        "rep_count_mae": 0.13333333333333333,
+        "score_mae": 0.029445043064152514
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.7345984073338309,
+        "n": 68,
+        "rep_count_mae": 0.10294117647058823,
+        "score_mae": 0.03481772861527881
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6592691928931738,
+        "n": 32,
+        "rep_count_mae": 0.0,
+        "score_mae": 0.031889761694878366
+      },
+      "view:side": {
+        "exercise_acc": 0.9998490338164251,
+        "fault_macro_f1": 0.751889046105466,
+        "n": 96,
+        "rep_count_mae": 0.15625,
+        "score_mae": 0.03243578911929169
+      }
+    },
+    "exercise_acc": 0.9998528762689421,
+    "exercise_ece": 0.00016252457253409128,
+    "exercise_macro_f1": 0.9998488507723964,
+    "fault_f1": {
+      "arm_not_raised": 0.8419864559819413,
+      "elbow_bent": 0.7751432745252276,
+      "feet_too_far": 0.7824121635504417,
+      "heel_lifted": 0.764898164445562,
+      "incomplete_rom": 0.5522100266983091,
+      "knee_bent": 0.7918093711287619,
+      "too_deep": 0.685981308411215,
+      "trunk_lean": 0.7621342512908778
+    },
+    "fault_macro_f1": 0.744571877004042,
+    "n_clips": 128,
+    "phase_macro_f1": 0.8523864240058032,
+    "rep_count_exact": 0.8984375,
+    "rep_count_mae": 0.1171875,
+    "score_mae": 0.03229928226318836,
+    "score_spearman": 0.8826586117217202
+  },
+  "rules (baseline)": {
+    "active_f1": 0.8926621278632565,
+    "breakdown": {
+      "dataset:synthetic": {
+        "fault_macro_f1": 0.6892148678333675,
+        "n": 128,
+        "rep_count_mae": 0.3828125,
+        "score_mae": 0.4117673811192314
+      },
+      "side:left": {
+        "fault_macro_f1": 0.6905744284185191,
+        "n": 60,
+        "rep_count_mae": 0.48333333333333334,
+        "score_mae": 0.41234508202189496
+      },
+      "side:right": {
+        "fault_macro_f1": 0.6730165064959513,
+        "n": 68,
+        "rep_count_mae": 0.29411764705882354,
+        "score_mae": 0.41125764502864587
+      },
+      "view:front": {
+        "fault_macro_f1": 0.7002740598774141,
+        "n": 32,
+        "rep_count_mae": 0.625,
+        "score_mae": 0.45792036943492437
+      },
+      "view:side": {
+        "fault_macro_f1": 0.6906602360635408,
+        "n": 96,
+        "rep_count_mae": 0.3020833333333333,
+        "score_mae": 0.396383051680667
+      }
+    },
+    "fault_f1": {
+      "arm_not_raised": 0.8291917342401256,
+      "elbow_bent": 0.7955299458704382,
+      "feet_too_far": 0.0,
+      "heel_lifted": 0.7055344317701732,
+      "incomplete_rom": 0.5791534313363375,
+      "knee_bent": 0.8847424684159378,
+      "too_deep": 0.9090909090909091,
+      "trunk_lean": 0.8104760219430189
+    },
+    "fault_macro_f1": 0.6892148678333675,
+    "n_clips": 128,
+    "phase_macro_f1": 0.6461029104494409,
+    "rep_count_exact": 0.7578125,
+    "rep_count_mae": 0.3828125,
+    "score_mae": 0.4117673811192314,
+    "score_spearman": 0.5038482048124132
+  },
+  "stgcn": {
+    "active_f1": 0.9668060454577309,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6283424882608184,
+        "n": 128,
+        "rep_count_mae": 0.2890625,
+        "score_mae": 0.04818775923922658
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6330934110602473,
+        "n": 60,
+        "rep_count_mae": 0.2833333333333333,
+        "score_mae": 0.0475153108437856
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6248582576255756,
+        "n": 68,
+        "rep_count_mae": 0.29411764705882354,
+        "score_mae": 0.04878109605873332
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.47897820816342995,
+        "n": 32,
+        "rep_count_mae": 0.15625,
+        "score_mae": 0.04738577641546726
+      },
+      "view:side": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.629167443824277,
+        "n": 96,
+        "rep_count_mae": 0.3333333333333333,
+        "score_mae": 0.048455086847146354
+      }
+    },
+    "exercise_acc": 1.0,
+    "exercise_ece": 0.0003305957898578697,
+    "exercise_macro_f1": 1.0,
+    "fault_f1": {
+      "arm_not_raised": 0.7437877770315648,
+      "elbow_bent": 0.4023058782426413,
+      "feet_too_far": 0.8441740758072064,
+      "heel_lifted": 0.7527839643652561,
+      "incomplete_rom": 0.46713333333333334,
+      "knee_bent": 0.5753103771375029,
+      "too_deep": 0.5738858483189992,
+      "trunk_lean": 0.6673586518500427
+    },
+    "fault_macro_f1": 0.6283424882608184,
+    "n_clips": 128,
+    "n_params": 207475,
+    "phase_macro_f1": 0.8876262316088658,
+    "rep_count_exact": 0.7578125,
+    "rep_count_mae": 0.2890625,
+    "score_mae": 0.04818775923922658,
+    "score_spearman": 0.7432327279517585,
+    "temperature": 0.5
+  },
+  "stgcn + pretrain": {
+    "active_f1": 0.9662598372292753,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6160377368225289,
+        "n": 128,
+        "rep_count_mae": 0.234375,
+        "score_mae": 0.04198218323290348
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6155356933353413,
+        "n": 60,
+        "rep_count_mae": 0.21666666666666667,
+        "score_mae": 0.042657649517059325
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6153947013501478,
+        "n": 68,
+        "rep_count_mae": 0.25,
+        "score_mae": 0.04138618357041303
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.48125600004696256,
+        "n": 32,
+        "rep_count_mae": 0.125,
+        "score_mae": 0.038086118176579475
+      },
+      "view:side": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6171473663451652,
+        "n": 96,
+        "rep_count_mae": 0.2708333333333333,
+        "score_mae": 0.04328087158501148
+      }
+    },
+    "exercise_acc": 1.0,
+    "exercise_ece": 0.0005765438202603593,
+    "exercise_macro_f1": 1.0,
+    "fault_f1": {
+      "arm_not_raised": 0.6877885686992518,
+      "elbow_bent": 0.3383108935128519,
+      "feet_too_far": 0.826187183033656,
+      "heel_lifted": 0.7538191835712497,
+      "incomplete_rom": 0.4460364533004565,
+      "knee_bent": 0.5864097831102907,
+      "too_deep": 0.583156779661017,
+      "trunk_lean": 0.7065930496914583
+    },
+    "fault_macro_f1": 0.6160377368225289,
+    "n_clips": 128,
+    "n_params": 207475,
+    "phase_macro_f1": 0.8889409646587775,
+    "rep_count_exact": 0.8046875,
+    "rep_count_mae": 0.234375,
+    "score_mae": 0.04198218323290348,
+    "score_spearman": 0.8342261011792917,
+    "temperature": 0.5
+  },
+  "tcn": {
+    "active_f1": 0.9832069463217943,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9997735507246377,
+        "fault_macro_f1": 0.6418003096620598,
+        "n": 128,
+        "rep_count_mae": 0.1328125,
+        "score_mae": 0.03278631204739213
+      },
+      "side:left": {
+        "exercise_acc": 0.9995169082125605,
+        "fault_macro_f1": 0.6408272444520339,
+        "n": 60,
+        "rep_count_mae": 0.13333333333333333,
+        "score_mae": 0.036900038520495095
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6423551343636047,
+        "n": 68,
+        "rep_count_mae": 0.1323529411764706,
+        "score_mae": 0.029156553394654217
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.5588431413947069,
+        "n": 32,
+        "rep_count_mae": 0.0625,
+        "score_mae": 0.03469371981918812
+      },
+      "view:side": {
+        "exercise_acc": 0.9996980676328503,
+        "fault_macro_f1": 0.6418081270125948,
+        "n": 96,
+        "rep_count_mae": 0.15625,
+        "score_mae": 0.032150509456793465
+      }
+    },
+    "exercise_acc": 0.9997057525378844,
+    "exercise_ece": 0.0003563830549793265,
+    "exercise_macro_f1": 0.9996977007712834,
+    "fault_f1": {
+      "arm_not_raised": 0.7842095946185166,
+      "elbow_bent": 0.38435451051322633,
+      "feet_too_far": 0.7939317319848294,
+      "heel_lifted": 0.7121102248005802,
+      "incomplete_rom": 0.5580476306028357,
+      "knee_bent": 0.6629266564308491,
+      "too_deep": 0.552710843373494,
+      "trunk_lean": 0.6861112849721475
+    },
+    "fault_macro_f1": 0.6418003096620598,
+    "n_clips": 128,
+    "n_params": 289576,
+    "phase_macro_f1": 0.9377795980697234,
+    "rep_count_exact": 0.890625,
+    "rep_count_mae": 0.1328125,
+    "score_mae": 0.03278631204739213,
+    "score_spearman": 0.8645915627104422,
+    "temperature": 0.5
+  },
+  "tcn + pretrain": {
+    "active_f1": 0.9815066646010133,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6318765290279196,
+        "n": 128,
+        "rep_count_mae": 0.125,
+        "score_mae": 0.031307251658290625
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6420974239025254,
+        "n": 60,
+        "rep_count_mae": 0.11666666666666667,
+        "score_mae": 0.032730830709139506
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6269280296567967,
+        "n": 68,
+        "rep_count_mae": 0.1323529411764706,
+        "score_mae": 0.030051152495776907
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.5540496518216854,
+        "n": 32,
+        "rep_count_mae": 0.0625,
+        "score_mae": 0.03333665058016777
+      },
+      "view:side": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.6266939945550131,
+        "n": 96,
+        "rep_count_mae": 0.14583333333333334,
+        "score_mae": 0.03063078535099824
+      }
+    },
+    "exercise_acc": 1.0,
+    "exercise_ece": 7.651042320876678e-05,
+    "exercise_macro_f1": 1.0,
+    "fault_f1": {
+      "arm_not_raised": 0.7953321364452424,
+      "elbow_bent": 0.328032281034892,
+      "feet_too_far": 0.7889512300388434,
+      "heel_lifted": 0.7290274684484038,
+      "incomplete_rom": 0.5554752315053875,
+      "knee_bent": 0.6233101529902643,
+      "too_deep": 0.5505,
+      "trunk_lean": 0.6843837317603229
+    },
+    "fault_macro_f1": 0.6318765290279196,
+    "n_clips": 128,
+    "n_params": 289576,
+    "phase_macro_f1": 0.9344044687834441,
+    "rep_count_exact": 0.8984375,
+    "rep_count_mae": 0.125,
+    "score_mae": 0.031307251658290625,
+    "score_spearman": 0.8885703195546789,
+    "temperature": 0.5
+  },
+  "tcn + pretrain @ 0.1 labels": {
+    "active_f1": 0.9658590622805164,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.48245511360464527,
+        "n": 128,
+        "rep_count_mae": 0.125,
+        "score_mae": 0.055986874271184206
+      },
+      "side:left": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.4936109067851285,
+        "n": 60,
+        "rep_count_mae": 0.11666666666666667,
+        "score_mae": 0.05624087552229563
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.46787142331924314,
+        "n": 68,
+        "rep_count_mae": 0.1323529411764706,
+        "score_mae": 0.05576275552020354
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.4606142789647615,
+        "n": 32,
+        "rep_count_mae": 0.0625,
+        "score_mae": 0.05930797941982746
+      },
+      "view:side": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.4547018887142259,
+        "n": 96,
+        "rep_count_mae": 0.14583333333333334,
+        "score_mae": 0.05487983922163645
+      }
+    },
+    "exercise_acc": 1.0,
+    "exercise_ece": 0.0002188597932815271,
+    "exercise_macro_f1": 1.0,
+    "fault_f1": {
+      "arm_not_raised": 0.6083493545729195,
+      "elbow_bent": 0.27712654042681095,
+      "feet_too_far": 0.016666666666666666,
+      "heel_lifted": 0.7386326463853451,
+      "incomplete_rom": 0.4001319379891451,
+      "knee_bent": 0.5657265774378585,
+      "too_deep": 0.6979388770433547,
+      "trunk_lean": 0.5550683083150616
+    },
+    "fault_macro_f1": 0.48245511360464527,
+    "n_clips": 128,
+    "n_params": 289576,
+    "phase_macro_f1": 0.8940811536124483,
+    "rep_count_exact": 0.8984375,
+    "rep_count_mae": 0.125,
+    "score_mae": 0.055986874271184206,
+    "score_spearman": 0.591474094539952,
+    "temperature": 0.5
+  },
+  "tcn @ 0.1 labels": {
+    "active_f1": 0.9686278086205128,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9997735507246377,
+        "fault_macro_f1": 0.5644234797616678,
+        "n": 128,
+        "rep_count_mae": 0.1640625,
+        "score_mae": 0.05222402699291706
+      },
+      "side:left": {
+        "exercise_acc": 0.9995169082125605,
+        "fault_macro_f1": 0.5297963741442601,
+        "n": 60,
+        "rep_count_mae": 0.2,
+        "score_mae": 0.058005011081695555
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.5844643488493191,
+        "n": 68,
+        "rep_count_mae": 0.1323529411764706,
+        "score_mae": 0.04712315867928898
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.49733586395518053,
+        "n": 32,
+        "rep_count_mae": 0.09375,
+        "score_mae": 0.05269387550652027
+      },
+      "view:side": {
+        "exercise_acc": 0.9996980676328503,
+        "fault_macro_f1": 0.5535038764207654,
+        "n": 96,
+        "rep_count_mae": 0.1875,
+        "score_mae": 0.05206741082171599
+      }
+    },
+    "exercise_acc": 0.9997057525378844,
+    "exercise_ece": 0.00025399737591703784,
+    "exercise_macro_f1": 0.9996977007712834,
+    "fault_f1": {
+      "arm_not_raised": 0.7539142273655548,
+      "elbow_bent": 0.3807877515742684,
+      "feet_too_far": 0.3268892794376098,
+      "heel_lifted": 0.7788032152426317,
+      "incomplete_rom": 0.4245810055865922,
+      "knee_bent": 0.6703576428662339,
+      "too_deep": 0.652948402948403,
+      "trunk_lean": 0.5271063130720488
+    },
+    "fault_macro_f1": 0.5644234797616678,
+    "n_clips": 128,
+    "n_params": 289576,
+    "phase_macro_f1": 0.9014177172452335,
+    "rep_count_exact": 0.859375,
+    "rep_count_mae": 0.1640625,
+    "score_mae": 0.05222402699291706,
+    "score_spearman": 0.6753882977874562,
+    "temperature": 0.5
+  },
+  "transformer": {
+    "active_f1": 0.944331745058263,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9992167023203824,
+        "fault_macro_f1": 0.5935253188443481,
+        "n": 128,
+        "rep_count_mae": 0.2734375,
+        "score_mae": 0.062323820777237415
+      },
+      "side:left": {
+        "exercise_acc": 0.9983289649501491,
+        "fault_macro_f1": 0.5875073064360713,
+        "n": 60,
+        "rep_count_mae": 0.4,
+        "score_mae": 0.058669243256251016
+      },
+      "side:right": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.5950985928086262,
+        "n": 68,
+        "rep_count_mae": 0.16176470588235295,
+        "score_mae": 0.06554844800163717
+      },
+      "view:front": {
+        "exercise_acc": 1.0,
+        "fault_macro_f1": 0.48878372024534017,
+        "n": 32,
+        "rep_count_mae": 0.0625,
+        "score_mae": 0.052117640152573586
+      },
+      "view:side": {
+        "exercise_acc": 0.9989556030938432,
+        "fault_macro_f1": 0.5928211634985869,
+        "n": 96,
+        "rep_count_mae": 0.34375,
+        "score_mae": 0.06572588098545869
+      }
+    },
+    "exercise_acc": 0.9992643813447109,
+    "exercise_ece": 0.0005930171953644386,
+    "exercise_macro_f1": 0.9992442428117165,
+    "fault_f1": {
+      "arm_not_raised": 0.6298016040523428,
+      "elbow_bent": 0.3813550582654429,
+      "feet_too_far": 0.759928158052285,
+      "heel_lifted": 0.7695817490494297,
+      "incomplete_rom": 0.466422538538775,
+      "knee_bent": 0.5249375923378674,
+      "too_deep": 0.53799169313462,
+      "trunk_lean": 0.6781841573240214
+    },
+    "fault_macro_f1": 0.5935253188443481,
+    "n_clips": 128,
+    "n_params": 302920,
+    "phase_macro_f1": 0.6415968697274667,
+    "rep_count_exact": 0.8203125,
+    "rep_count_mae": 0.2734375,
+    "score_mae": 0.062323820777237415,
+    "score_spearman": 0.788826703077781,
+    "temperature": 0.6000000238418579
+  },
+  "transformer + pretrain": {
+    "active_f1": 0.9310745742806812,
+    "breakdown": {
+      "dataset:synthetic": {
+        "exercise_acc": 0.9995059527565681,
+        "fault_macro_f1": 0.5095653276621368,
+        "n": 128,
+        "rep_count_mae": 0.6328125,
+        "score_mae": 0.06796222412958741
+      },
+      "side:left": {
+        "exercise_acc": 0.9992604979561501,
+        "fault_macro_f1": 0.49301141705824125,
+        "n": 60,
+        "rep_count_mae": 0.8333333333333334,
+        "score_mae": 0.061844513813654585
+      },
+      "side:right": {
+        "exercise_acc": 0.9997225305216425,
+        "fault_macro_f1": 0.5213140670021685,
+        "n": 68,
+        "rep_count_mae": 0.45588235294117646,
+        "score_mae": 0.07336020382011638
+      },
+      "view:front": {
+        "exercise_acc": 0.9989296081277214,
+        "fault_macro_f1": 0.4651430419754371,
+        "n": 32,
+        "rep_count_mae": 0.28125,
+        "score_mae": 0.06454049237072468
+      },
+      "view:side": {
+        "exercise_acc": 0.9996980676328503,
+        "fault_macro_f1": 0.5084458530644163,
+        "n": 96,
+        "rep_count_mae": 0.75,
+        "score_mae": 0.06910280138254166
+      }
+    },
+    "exercise_acc": 0.9994115050757687,
+    "exercise_ece": 0.000576656654299542,
+    "exercise_macro_f1": 0.9994064718968293,
+    "fault_f1": {
+      "arm_not_raised": 0.5231362467866324,
+      "elbow_bent": 0.28457071103437453,
+      "feet_too_far": 0.24322538003965632,
+      "heel_lifted": 0.7381703470031545,
+      "incomplete_rom": 0.4242724097788126,
+      "knee_bent": 0.5432031716721881,
+      "too_deep": 0.6445497630331753,
+      "trunk_lean": 0.6753945919491007
+    },
+    "fault_macro_f1": 0.5095653276621368,
+    "n_clips": 128,
+    "n_params": 302920,
+    "phase_macro_f1": 0.5541633919299331,
+    "rep_count_exact": 0.640625,
+    "rep_count_mae": 0.6328125,
+    "score_mae": 0.06796222412958741,
+    "score_spearman": 0.6965113506543007,
+    "temperature": 0.5
+  }
+}
