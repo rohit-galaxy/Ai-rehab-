@@ -29,6 +29,22 @@ export function fuseFaults(mode: FusionMode, rules: string[], neural: Record<str
   return [...rules, ...extra]
 }
 
+/** VITE_NEURAL_MODE: anything other than "active" keeps the model in shadow. */
+export function neuralModeFromEnv(v: string | undefined): FusionMode {
+  return v === 'active' ? 'active' : 'shadow'
+}
+
+/**
+ * Cue to add on top of the rules: a confident neural-only fault that this exercise has a rule for.
+ * Rules keep the veto: this never replaces or silences a rules cue, and returns null in shadow mode.
+ */
+export function neuralExtraCue<C extends string>(
+  mode: FusionMode, rulesFaults: string[], neural: Record<string, number>, rules: { id: string; cue: C }[], minConf = 0.8,
+): C | null {
+  const extra = fuseFaults(mode, rulesFaults, neural, minConf).filter((id) => !rulesFaults.includes(id))
+  return rules.find((r) => extra.includes(r.id))?.cue ?? null
+}
+
 export class NeuralShadow {
   private worker: Worker | null = null
   private meta: ModelMeta | null = null

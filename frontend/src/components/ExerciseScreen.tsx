@@ -4,7 +4,7 @@ import { cueText, type CueId } from '../audio/cues'
 import { ExerciseEngine, type ExerciseSummary, type FrameResult } from '../exercises/engine'
 import type { ExerciseDef, ExerciseParams } from '../exercises/types'
 import { api } from '../api'
-import { NeuralShadow } from '../ai/fusion'
+import { NeuralShadow, neuralExtraCue, neuralModeFromEnv } from '../ai/fusion'
 import { drawSkeleton } from '../pose/overlay'
 import { useCamera, usePoseService, type FacingMode } from '../pose/usePose'
 
@@ -13,6 +13,8 @@ interface Props {
   params?: ExerciseParams
   onDone: (summary: ExerciseSummary) => void
 }
+
+const NEURAL_MODE = neuralModeFromEnv(import.meta.env.VITE_NEURAL_MODE)
 
 /** React state is refreshed at this rate; detection and drawing run every frame. */
 const UI_UPDATE_MS = 100
@@ -29,7 +31,7 @@ export function ExerciseScreen({ def, params, onDone }: Props) {
   const { pose, error: poseError } = usePoseService()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engine = useMemo(() => new ExerciseEngine(def, params), [def, params])
-  const shadow = useMemo(() => new NeuralShadow('shadow'), [])
+  const shadow = useMemo(() => new NeuralShadow(NEURAL_MODE), [])
   useEffect(() => {
     void shadow.start()
     return () => {
@@ -83,6 +85,12 @@ export function ExerciseScreen({ def, params, onDone }: Props) {
       if (r.cue) {
         audioCoach.play(r.cue)
         setLastCue(r.cue)
+      } else if (NEURAL_MODE === 'active') {
+        const extra = neuralExtraCue(NEURAL_MODE, r.activeFaults.map((f) => f.id), shadow.faultProbs(), def.formRules)
+        if (extra) {
+          audioCoach.play(extra)
+          setLastCue(extra)
+        }
       }
       if (now - lastUi > UI_UPDATE_MS || r.events.length > 0) {
         lastUi = now

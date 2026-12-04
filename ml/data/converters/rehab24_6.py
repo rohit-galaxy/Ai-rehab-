@@ -50,14 +50,24 @@ def convert(root: Path, cfg: dict) -> list[Clip]:
     clips: list[Clip] = []
     for video_id, reps in seg.groupby(cols["video"]):
         paths = sorted(video_dir.glob(f"**/{video_id}[-.]*.mp4")) or sorted(video_dir.glob(f"**/{video_id}.*"))
+        paths = [p for p in paths if cfg.get("camera_match", "") in p.name]
         for path in paths:
             _clip_from(path, video_id, reps, cols, cache, clips)
     return clips
 
 
+def _view(orientation: str, camera17: bool) -> str:
+    """Camera 18 is orthogonal to camera 17, so front<->side swap; half-profile counts as front."""
+    o = str(orientation).strip().lower()
+    cam17 = "side" if o in ("side", "profile") else "front"
+    return cam17 if camera17 else ("front" if cam17 == "side" else "side")
+
+
 def _clip_from(path: Path, video_id, reps, cols: dict, cache: Path, clips: list[Clip]) -> None:
     if True:
-        ex_id, view = EXERCISE_MAP[int(reps[cols["exercise"]].iloc[0])]
+        ex_id, _ = EXERCISE_MAP[int(reps[cols["exercise"]].iloc[0])]
+        orient = reps["cam17_orientation"].iloc[0] if "cam17_orientation" in reps else "front"
+        view = _view(orient, "Camera17" in path.name)
         lms, fps, aspect = extract_cached(path, cache)
         t = len(lms)
         phase = np.full(t, PHASE_INDEX["rest"], np.int8)

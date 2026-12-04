@@ -13,7 +13,7 @@ from typing import Protocol
 
 import numpy as np
 
-from ml.eval.metrics import binary_f1, ece, mae, macro_f1, runs, spearman
+from ml.eval.metrics import auc, binary_f1, ece, mae, macro_f1, runs, spearman
 from ml.schema import EXERCISE_INDEX, FAULTS, Clip
 
 
@@ -99,6 +99,8 @@ def _evaluate_core(predictor: Predictor, clips: list[Clip]) -> dict:
     if acc["score_true"]:
         out["score_mae"] = mae(acc["score_true"], acc["score_pred"])
         out["score_spearman"] = spearman(np.array(acc["score_true"]), np.array(acc["score_pred"]))
+        # Binary-labelled datasets (UI-PRMD, REHAB24-6): can the score separate mostly-correct from mostly-incorrect clips?
+        out["correct_auc"] = auc(np.array(acc["score_true"]) > 0.5, acc["score_pred"])
 
     out["breakdown"] = {}
     for key, idx in sorted(groups.items()):

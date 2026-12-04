@@ -69,3 +69,16 @@ def count_reps(phase_probs: np.ndarray, fps: float = 30.0, require_hold: bool = 
                 held = (phase_probs[start:t].argmax(1) == 2).sum() >= min_hold_frames
                 n += int(held or not require_hold)
     return n
+
+
+def auc(y_true, scores) -> float:
+    """Rank-based ROC AUC (Mann-Whitney U); nan if only one class is present."""
+    import numpy as np
+    from scipy.stats import rankdata
+
+    y, sc = np.asarray(y_true).astype(int), np.asarray(scores, float)
+    pos, neg = int((y == 1).sum()), int((y == 0).sum())
+    if pos == 0 or neg == 0:
+        return float("nan")
+    r = rankdata(sc)
+    return float((r[y == 1].sum() - pos * (pos + 1) / 2) / (pos * neg))

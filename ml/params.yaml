@@ -11,7 +11,7 @@ data:
     clips_per_exercise: 2
   # Public datasets: set `enabled: true` once downloaded to `root`.
   sources:
-    rehab24_6: {enabled: true, root: ml/data/raw/rehab24_6}
+    rehab24_6: {enabled: true, root: ml/data/raw/rehab24_6, camera_match: Camera17}  # '' = both cameras
     kimore: {enabled: true, root: ml/data/raw/kimore, prefer_rgb: false}
     ui_prmd: {enabled: true, root: ml/data/raw/ui_prmd}
     video_folder: {enabled: false, root: ml/data/raw/own}

@@ -18,7 +18,7 @@ from ml.train.train_pose import train
 
 COLUMNS = [
     ("exercise_macro_f1", "Exercise F1"), ("phase_macro_f1", "Phase F1"), ("fault_macro_f1", "Fault F1"),
-    ("rep_count_mae", "Rep MAE"), ("score_mae", "Score MAE"), ("score_spearman", "Score rho"),
+    ("rep_count_mae", "Rep MAE"), ("score_mae", "Score MAE"), ("score_spearman", "Score rho"), ("correct_auc", "Correct AUC"),
     ("exercise_ece", "ECE"), ("n_params", "Params"),
 ]
 

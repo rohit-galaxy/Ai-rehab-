@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from sqlalchemy import select
+from sqlalchemy import select, text as sql
 from sqlalchemy.orm import Session
 
 from app.models import Chunk
@@ -38,9 +38,9 @@ class Embedder(Protocol):
 class HashingEmbedder:
     """Signed feature hashing of word unigrams + bigrams + char trigrams. Lexical, but stable and offline."""
 
-    name = "hashing-512"
+    name = "hashing-384"
 
-    def __init__(self, dim: int = 512):
+    def __init__(self, dim: int = 384):  # same width as multilingual-e5-small so one vector(384) column serves both
         self.dim = dim
 
     def _vec(self, text: str) -> list[float]:
@@ -115,10 +115,43 @@ def ingest(db: Session, corpus_dir: Path = CORPUS_DIR, embedder: Embedder | None
     for path in sorted(corpus_dir.glob("*.md")):
         rows += [(path.stem, t, x) for t, x in chunk_markdown(path.stem, path.read_text())]
     vectors = emb.embed([f"{t}. {x}" for _, t, x in rows])
+    chunks = []
     for (doc_id, title, text), vec in zip(rows, vectors):
-        db.add(Chunk(doc_id=doc_id, title=title, lang="en", text=text, embedding=vec, embedder=emb.name))
+        chunks.append(Chunk(doc_id=doc_id, title=title, lang="en", text=text, embedding=vec, embedder=emb.name))
+        db.add(chunks[-1])
+    db.flush()
+    if _has_pgvector(db):
+        for c, vec in zip(chunks, vectors):
+            if len(vec) == PGVECTOR_DIM:
+                db.execute(sql("UPDATE chunks SET embedding_vec = CAST(:v AS vector) WHERE id = :id"),
+                           {"v": _vec_literal(vec), "id": c.id})
     db.commit()
     return len(rows)
+
+
+PGVECTOR_DIM = 384  # must match the migration's vector(384) column
+
+
+def _has_pgvector(db: Session) -> bool:
+    return db.get_bind().dialect.name == "postgresql"
+
+
+def _vec_literal(v: list[float]) -> str:
+    return "[" + ",".join(f"{x:.6f}" for x in v) + "]"
+
+
+def _pgvector_rank(db: Session, qv: list[float], chunks: list[Chunk], n: int) -> dict[int, int] | None:
+    """Dense ranking from the HNSW index (cosine). None when pgvector can't answer, so callers fall back."""
+    if not _has_pgvector(db) or len(qv) != PGVECTOR_DIM:
+        return None
+    try:
+        ids = db.execute(sql("SELECT id FROM chunks WHERE embedding_vec IS NOT NULL "
+                             "ORDER BY embedding_vec <=> CAST(:q AS vector) LIMIT :n"), {"q": _vec_literal(qv), "n": n}).scalars().all()
+    except Exception:
+        db.rollback()
+        return None
+    pos = {c.id: i for i, c in enumerate(chunks)}
+    return {pos[i]: r for r, i in enumerate(ids) if i in pos} or None
 
 
 @dataclass
@@ -160,9 +193,12 @@ def search(db: Session, query: str, k: int = 3, embedder: Embedder | None = None
         return []
     emb = embedder or get_embedder()
     qv = emb.embed([query], query=True)[0]
-    dense = [sum(a * b for a, b in zip(qv, c.embedding)) if len(c.embedding) == len(qv) else 0.0 for c in chunks]
     sparse = bm25_scores(query, [f"{c.title}. {c.text}" for c in chunks])
-    rd, rs = _rank(dense), _rank(sparse)
+    rd = _pgvector_rank(db, qv, chunks, len(chunks))
+    if rd is None:
+        dense = [sum(a * b for a, b in zip(qv, c.embedding)) if len(c.embedding) == len(qv) else 0.0 for c in chunks]
+        rd = _rank(dense)
+    rs = _rank(sparse)
     fused = {i: (1 / (rrf_k + rd[i]) if i in rd else 0.0) + (1 / (rrf_k + rs[i]) if i in rs else 0.0) for i in set(rd) | set(rs)}
     top = sorted(fused, key=lambda i: -fused[i])[: max(k * 3, k) if reranker else k]
     hits = [Hit(chunks[i].id, chunks[i].doc_id, chunks[i].title, chunks[i].text, fused[i]) for i in top]

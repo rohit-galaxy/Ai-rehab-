@@ -27,3 +27,4 @@ ml/artifacts/risk_model.txt
 *.pdf
 .env
 !.env.example
+ml/artifacts/*.partial

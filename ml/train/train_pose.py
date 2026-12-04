@@ -64,6 +64,14 @@ def fit_temperature(model: PoseModel, dl, dev) -> float:
     return best_t
 
 
+def _save(dest, model, win, metrics: dict, name: str, state: dict) -> None:
+    torch.save({
+        "feature_version": FEATURE_VERSION, "config": model.config, "state_dict": state,
+        "window": win, "labels": {"exercises": EXERCISES, "phases": PHASES, "faults": FAULTS},
+        "metrics": metrics, "name": name,
+    }, dest)
+
+
 def train(backbone: str, epochs: int, init: str | None = None, label_fraction: float = 1.0,
           max_windows: int | None = None, out: str | None = "ml/artifacts/pose_model.pt", tag: str | None = None) -> dict:
     p = params()
@@ -94,6 +102,8 @@ def train(backbone: str, epochs: int, init: str | None = None, label_fraction: f
             print(f"[{name}] epoch {ep + 1}/{epochs} train={tr_m['loss']:.3f} val={va_m['loss']:.3f} ({time.time() - t0:.0f}s)")
             if va_m["loss"] < best:
                 best, best_state = va_m["loss"], copy.deepcopy(model.state_dict())
+                if out:  # survive a killed session: the best weights so far are always on disk
+                    _save(path(out + ".partial"), model, win, {}, name, best_state)
         model.load_state_dict(best_state)
         model.temperature.fill_(fit_temperature(model, dl_va, dev))
         model.cpu()
@@ -102,11 +112,8 @@ def train(backbone: str, epochs: int, init: str | None = None, label_fraction: f
         test_metrics["temperature"] = float(model.temperature)
         r.log_metrics({"test": test_metrics})
         if out:
-            torch.save({
-                "feature_version": FEATURE_VERSION, "config": model.config, "state_dict": model.state_dict(),
-                "window": win, "labels": {"exercises": EXERCISES, "phases": PHASES, "faults": FAULTS},
-                "metrics": test_metrics, "name": name,
-            }, path(out))
+            _save(path(out), model, win, test_metrics, name, model.state_dict())
+            path(out + ".partial").unlink(missing_ok=True)
             r.log_artifact(path(out))
     return test_metrics
 
